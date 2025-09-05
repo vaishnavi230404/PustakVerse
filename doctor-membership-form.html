@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Membership Application - PustakVerse Medical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+    <style>
+        .form-step { display: none; }
+        .form-step.active { display: block; }
+        .progress-bar { transition: width 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <img alt="Pustakverse logo" class="h-10" src="https://storage.googleapis.com/a1aa/image/yTKEa2YVvv9Ebg6WKhIvqDFZYP6NhWsec2eWyan2CJ0.jpg"/>
+                    <span class="text-2xl font-bold ml-3 text-blue-600">PustakVerse Medical</span>
+                </div>
+                <nav class="flex space-x-6">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600">Home</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600">About</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Progress Bar -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-blue-600">Application Progress</span>
+                <span class="text-sm font-medium text-gray-500" id="progress-text">Step 1 of 3</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-blue-600 h-2 rounded-full progress-bar" id="progress-bar" style="width: 33%"></div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Doctor Membership Application</h1>
+                <p class="text-gray-600">Join our exclusive medical professionals community</p>
+            </div>
+
+            <form id="membershipForm" class="space-y-6">
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" id="step-1">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Personal Information</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date of Birth *</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Professional Information -->
+                <div class="form-step" id="step-2">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Professional Information</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Medical License Number *</label>
+                            <input type="text" id="licenseNumber" name="licenseNumber" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Specialization *</label>
+                            <select id="specialization" name="specialization" required 
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select Specialization</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="dermatology">Dermatology</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="psychiatry">Psychiatry</option>
+                                <option value="surgery">Surgery</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Years of Experience *</label>
+                            <select id="experience" name="experience" required 
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select Experience</option>
+                                <option value="0-2">0-2 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="6-10">6-10 years</option>
+                                <option value="11-20">11-20 years</option>
+                                <option value="20+">20+ years</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hospital/Clinic Name *</label>
+                            <input type="text" id="workplace" name="workplace" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Medical Degree *</label>
+                            <input type="text" id="degree" name="degree" required placeholder="e.g., MBBS, MD, DO"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Document Upload & Agreement -->
+                <div class="form-step" id="step-3">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Documents & Agreement</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Medical License *</label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 mb-2">Drag and drop your license file here, or click to browse</p>
+                                <input type="file" id="licenseFile" name="licenseFile" accept=".pdf,.jpg,.jpeg,.png" 
+                                       class="hidden" onchange="handleFileUpload(this, 'license-preview')">
+                                <button type="button" onclick="document.getElementById('licenseFile').click()" 
+                                        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                                    Choose File
+                                </button>
+                                <div id="license-preview" class="mt-2 text-sm text-green-600"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Medical Degree Certificate *</label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 mb-2">Drag and drop your degree certificate here, or click to browse</p>
+                                <input type="file" id="degreeFile" name="degreeFile" accept=".pdf,.jpg,.jpeg,.png" 
+                                       class="hidden" onchange="handleFileUpload(this, 'degree-preview')">
+                                <button type="button" onclick="document.getElementById('degreeFile').click()" 
+                                        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                                    Choose File
+                                </button>
+                                <div id="degree-preview" class="mt-2 text-sm text-green-600"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="font-medium text-gray-900 mb-2">Membership Benefits</h3>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Access to exclusive medical literature and research</li>
+                                <li>• Professional networking opportunities</li>
+                                <li>• Continuing education resources</li>
+                                <li>• Priority customer support</li>
+                                <li>• Special discounts on medical publications</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex items-start">
+                            <input type="checkbox" id="terms" name="terms" required 
+                                   class="mt-1 h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="terms" class="ml-2 text-sm text-gray-700">
+                                I agree to the <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a> 
+                                and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a> *
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between pt-6 border-t">
+                    <button type="button" id="prevBtn" onclick="changeStep(-1)" 
+                            class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 hidden">
+                        <i class="fas fa-arrow-left mr-2"></i>Previous
+                    </button>
+                    <div class="flex space-x-3">
+                        <button type="button" id="nextBtn" onclick="changeStep(1)" 
+                                class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            Next<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        <button type="submit" id="submitBtn" 
+                                class="px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 hidden">
+                            <i class="fas fa-paper-plane mr-2"></i>Submit Application
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Application Status Card (Hidden initially, shown after submission) -->
+        <div id="statusCard" class="bg-white rounded-lg shadow-lg p-8 mt-8 hidden">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-clock text-2xl text-yellow-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Application Submitted Successfully!</h2>
+                <p class="text-gray-600 mb-4">Your application is now under review by our admin team.</p>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-sm font-medium text-gray-500">Application ID</div>
+                            <div class="text-lg font-bold text-gray-900" id="applicationId">APP-2024-001</div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-medium text-gray-500">Status</div>
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                Pending Review
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-sm font-medium text-gray-500">Payment Status</div>
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                                Unpaid
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-sm text-gray-500">
+                    You will receive an email notification once your application is reviewed. 
+                    After approval, you'll be able to proceed with payment.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function changeStep(direction) {
+            const currentStepElement = document.getElementById(`step-${currentStep}`);
+            
+            // Validate current step before moving forward
+            if (direction === 1 && !validateCurrentStep()) {
+                return;
+            }
+            
+            currentStepElement.classList.remove('active');
+            currentStep += direction;
+            
+            const newStepElement = document.getElementById(`step-${currentStep}`);
+            newStepElement.classList.add('active');
+            
+            updateProgressBar();
+            updateButtons();
+        }
+
+        function validateCurrentStep() {
+            const currentStepElement = document.getElementById(`step-${currentStep}`);
+            const requiredFields = currentStepElement.querySelectorAll('[required]');
+            
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    field.focus();
+                    field.classList.add('border-red-500');
+                    setTimeout(() => field.classList.remove('border-red-500'), 3000);
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function updateProgressBar() {
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const percentage = (currentStep / totalSteps) * 100;
+            
+            progressBar.style.width = `${percentage}%`;
+            progressText.textContent = `Step ${currentStep} of ${totalSteps}`;
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            prevBtn.classList.toggle('hidden', currentStep === 1);
+            nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+            submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+        }
+
+        function handleFileUpload(input, previewId) {
+            const file = input.files[0];
+            const preview = document.getElementById(previewId);
+            
+            if (file) {
+                preview.innerHTML = `<i class="fas fa-check-circle"></i> ${file.name} uploaded successfully`;
+            }
+        }
+
+        // Form submission handler
+        document.getElementById('membershipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const applicationData = {
+                id: 'APP-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 1000)).padStart(3, '0'),
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                dateOfBirth: formData.get('dateOfBirth'),
+                licenseNumber: formData.get('licenseNumber'),
+                specialization: formData.get('specialization'),
+                experience: formData.get('experience'),
+                workplace: formData.get('workplace'),
+                degree: formData.get('degree'),
+                status: 'pending',
+                paymentStatus: 'unpaid',
+                membershipId: '',
+                submittedAt: new Date().toISOString(),
+                approvedAt: null,
+                paidAt: null
+            };
+            
+            // Simulate API call to Wix backend
+            console.log('Submitting application:', applicationData);
+            
+            // Store in localStorage for demo purposes (in real Wix, this would go to Wix Data)
+            let applications = JSON.parse(localStorage.getItem('doctorApplications') || '[]');
+            applications.push(applicationData);
+            localStorage.setItem('doctorApplications', JSON.stringify(applications));
+            
+            // Show success message
+            document.getElementById('applicationId').textContent = applicationData.id;
+            document.querySelector('.max-w-4xl').scrollIntoView({ behavior: 'smooth' });
+            
+            setTimeout(() => {
+                document.getElementById('statusCard').classList.remove('hidden');
+                document.querySelector('form').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Initialize
+        updateButtons();
+    </script>
+</body>
+</html>
