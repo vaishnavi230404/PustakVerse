@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Registration - Pustakverse</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <div class="flex items-center">
+                <img alt="Pustakverse logo" class="h-10" height="50" src="https://storage.googleapis.com/a1aa/image/yTKEa2YVvv9Ebg6WKhIvqDFZYP6NhWsec2eWyan2CJ0.jpg" width="50"/>
+                <span class="text-2xl font-bold ml-2">Pustakverse</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a class="text-gray-600 hover:text-blue-600" href="index.html">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a class="text-gray-600 hover:text-blue-600" href="Aboutus.html">About us</a>
+                <a class="text-gray-600 hover:text-blue-600" href="Loginpage.html">
+                    <i class="fas fa-user-circle text-2xl"></i> Login
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto py-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Membership Benefits Section -->
+            <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-crown text-yellow-500"></i> 
+                        Join Pustakverse Membership
+                    </h1>
+                    <p class="text-xl text-gray-600">Unlock exclusive benefits and join our community of book lovers!</p>
+                </div>
+
+                <!-- Benefits Grid -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center p-6 bg-blue-50 rounded-lg">
+                        <i class="fas fa-percentage text-3xl text-blue-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2">Exclusive Discounts</h3>
+                        <p class="text-gray-600">Get up to 25% extra discount on all books</p>
+                    </div>
+                    <div class="text-center p-6 bg-green-50 rounded-lg">
+                        <i class="fas fa-shipping-fast text-3xl text-green-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2">Free Shipping</h3>
+                        <p class="text-gray-600">Free delivery on all orders, no minimum amount</p>
+                    </div>
+                    <div class="text-center p-6 bg-purple-50 rounded-lg">
+                        <i class="fas fa-star text-3xl text-purple-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2">Early Access</h3>
+                        <p class="text-gray-600">Get first access to new arrivals and special editions</p>
+                    </div>
+                </div>
+
+                <!-- Membership Plans -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="border-2 border-blue-200 rounded-lg p-6 bg-blue-50">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-4">Basic Membership</h3>
+                        <div class="text-3xl font-bold text-blue-600 mb-4">₹499 <span class="text-lg font-normal text-gray-600">/year</span></div>
+                        <ul class="space-y-2 mb-6">
+                            <li><i class="fas fa-check text-green-500"></i> 15% extra discount on all books</li>
+                            <li><i class="fas fa-check text-green-500"></i> Free shipping on orders above ₹299</li>
+                            <li><i class="fas fa-check text-green-500"></i> Monthly newsletter with book recommendations</li>
+                            <li><i class="fas fa-check text-green-500"></i> Priority customer support</li>
+                        </ul>
+                    </div>
+                    <div class="border-2 border-purple-400 rounded-lg p-6 bg-purple-50 relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-purple-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                            MOST POPULAR
+                        </div>
+                        <h3 class="text-2xl font-bold text-purple-800 mb-4">Premium Membership</h3>
+                        <div class="text-3xl font-bold text-purple-600 mb-4">₹999 <span class="text-lg font-normal text-gray-600">/year</span></div>
+                        <ul class="space-y-2 mb-6">
+                            <li><i class="fas fa-check text-green-500"></i> 25% extra discount on all books</li>
+                            <li><i class="fas fa-check text-green-500"></i> Free shipping on all orders</li>
+                            <li><i class="fas fa-check text-green-500"></i> Exclusive access to limited editions</li>
+                            <li><i class="fas fa-check text-green-500"></i> Monthly book club access</li>
+                            <li><i class="fas fa-check text-green-500"></i> Birthday special offers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-center mb-6">
+                    <i class="fas fa-user-plus text-blue-600"></i> 
+                    Membership Registration
+                </h2>
+                
+                <form id="membershipForm" class="space-y-6">
+                    <!-- Personal Information -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-user"></i> First Name *
+                            </label>
+                            <input type="text" id="firstName" name="firstName" required 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your first name">
+                        </div>
+                        <div>
+                            <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-user"></i> Last Name *
+                            </label>
+                            <input type="text" id="lastName" name="lastName" required 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your last name">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-envelope"></i> Email Address *
+                            </label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your email address">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-phone"></i> Phone Number *
+                            </label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your phone number">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="address" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-map-marker-alt"></i> Address *
+                        </label>
+                        <textarea id="address" name="address" rows="3" required 
+                                  class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                  placeholder="Enter your complete address"></textarea>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-city"></i> City *
+                            </label>
+                            <input type="text" id="city" name="city" required 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your city">
+                        </div>
+                        <div>
+                            <label for="state" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-map"></i> State *
+                            </label>
+                            <input type="text" id="state" name="state" required 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your state">
+                        </div>
+                        <div>
+                            <label for="pincode" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-mail-bulk"></i> Pincode *
+                            </label>
+                            <input type="text" id="pincode" name="pincode" required 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your pincode">
+                        </div>
+                    </div>
+
+                    <!-- Membership Plan Selection -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-4">
+                            <i class="fas fa-crown"></i> Choose Your Membership Plan *
+                        </label>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition-colors" onclick="selectPlan('basic')">
+                                <input type="radio" id="basic" name="membershipPlan" value="basic" class="hidden">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-lg">Basic Membership</h4>
+                                        <p class="text-gray-600">₹499/year</p>
+                                    </div>
+                                    <div class="text-2xl text-blue-600">
+                                        <i class="far fa-circle" id="basic-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-purple-500 transition-colors" onclick="selectPlan('premium')">
+                                <input type="radio" id="premium" name="membershipPlan" value="premium" class="hidden">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-lg">Premium Membership</h4>
+                                        <p class="text-gray-600">₹999/year</p>
+                                    </div>
+                                    <div class="text-2xl text-purple-600">
+                                        <i class="far fa-circle" id="premium-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reading Preferences -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-4">
+                            <i class="fas fa-book"></i> Preferred Book Categories (Select multiple)
+                        </label>
+                        <div class="grid md:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" name="categories" value="fiction" class="text-blue-600 focus:ring-blue-500">
+                                <span>Fiction</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" name="categories" value="non-fiction" class="text-blue-600 focus:ring-blue-500">
+                                <span>Non-Fiction</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" name="categories" value="mystery" class="text-blue-600 focus:ring-blue-500">
+                                <span>Mystery/Thriller</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" name="categories" value="romance" class="text-blue-600 focus:ring-blue-500">
+                                <span>Romance</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" name="categories" value="biography" class="text-blue-600 focus:ring-blue-500">
+                                <span>Biography</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" name="categories" value="self-help" class="text-blue-600 focus:ring-blue-500">
+                                <span>Self-Help</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" id="terms" name="terms" required class="mt-1 text-blue-600 focus:ring-blue-500">
+                        <label for="terms" class="text-sm text-gray-700">
+                            I agree to the <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a> and 
+                            <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a> *
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button type="submit" id="submitBtn" 
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-200 shadow-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Register for Membership
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto text-center">
+            <div class="flex items-center justify-center mb-4">
+                <img alt="Pustakverse logo" class="h-8 mr-2" src="https://storage.googleapis.com/a1aa/image/yTKEa2YVvv9Ebg6WKhIvqDFZYP6NhWsec2eWyan2CJ0.jpg"/>
+                <span class="text-xl font-bold">Pustakverse</span>
+            </div>
+            <p class="text-gray-400">Your gateway to the world of books</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Plan selection functionality
+        function selectPlan(plan) {
+            // Reset all plans
+            document.getElementById('basic').checked = false;
+            document.getElementById('premium').checked = false;
+            document.getElementById('basic-icon').className = 'far fa-circle';
+            document.getElementById('premium-icon').className = 'far fa-circle';
+            
+            // Reset border colors
+            document.querySelectorAll('[onclick*="selectPlan"]').forEach(el => {
+                el.className = el.className.replace('border-blue-500', 'border-gray-200').replace('border-purple-500', 'border-gray-200');
+            });
+            
+            // Select the clicked plan
+            document.getElementById(plan).checked = true;
+            document.getElementById(plan + '-icon').className = 'fas fa-check-circle';
+            
+            // Update border color
+            if (plan === 'basic') {
+                document.querySelector('[onclick="selectPlan(\'basic\')"]').className = 
+                    document.querySelector('[onclick="selectPlan(\'basic\')"]').className.replace('border-gray-200', 'border-blue-500');
+            } else {
+                document.querySelector('[onclick="selectPlan(\'premium\')"]').className = 
+                    document.querySelector('[onclick="selectPlan(\'premium\')"]').className.replace('border-gray-200', 'border-purple-500');
+            }
+        }
+
+        // Form submission
+        document.getElementById('membershipForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Collect form data
+                const formData = new FormData(this);
+                const data = {};
+                
+                // Get all form fields
+                for (let [key, value] of formData.entries()) {
+                    if (key === 'categories') {
+                        if (!data[key]) data[key] = [];
+                        data[key].push(value);
+                    } else {
+                        data[key] = value;
+                    }
+                }
+                
+                // Get selected categories
+                const categories = Array.from(document.querySelectorAll('input[name="categories"]:checked'))
+                    .map(cb => cb.value);
+                data.categories = categories.join(', ');
+                
+                // Add timestamp and status
+                data.timestamp = new Date().toISOString();
+                data.status = 'Pending Payment';
+                data.membershipId = 'MB' + Date.now();
+                
+                // Submit to Google Sheets (you'll need to replace this URL with your actual Google Apps Script URL)
+                const response = await fetch('YOUR_GOOGLE_APPS_SCRIPT_URL', {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    // Show success message and payment instructions
+                    Swal.fire({
+                        title: 'Registration Successful!',
+                        html: `
+                            <div class="text-left">
+                                <p class="mb-4"><strong>Thank you for registering!</strong></p>
+                                <p class="mb-2"><strong>Membership ID:</strong> ${data.membershipId}</p>
+                                <p class="mb-4"><strong>Next Steps:</strong></p>
+                                <ol class="list-decimal list-inside space-y-2">
+                                    <li>Complete the payment using the details below</li>
+                                    <li>Send payment proof to <strong>payment@pustakverse.com</strong></li>
+                                    <li>Your account will be activated within 24-48 hours</li>
+                                    <li>You'll receive login credentials via email</li>
+                                </ol>
+                                <div class="mt-4 p-4 bg-gray-100 rounded">
+                                    <h4 class="font-bold mb-2">Payment Details:</h4>
+                                    <p><strong>Bank:</strong> State Bank of India</p>
+                                    <p><strong>Account:</strong> 1234567890</p>
+                                    <p><strong>IFSC:</strong> SBIN0001234</p>
+                                    <p><strong>Amount:</strong> ₹${data.membershipPlan === 'premium' ? '999' : '499'}</p>
+                                </div>
+                            </div>
+                        `,
+                        icon: 'success',
+                        confirmButtonText: 'Got it!',
+                        width: '600px'
+                    });
+                    
+                    // Reset form
+                    this.reset();
+                    document.querySelectorAll('[onclick*="selectPlan"]').forEach(el => {
+                        el.className = el.className.replace('border-blue-500', 'border-gray-200').replace('border-purple-500', 'border-gray-200');
+                    });
+                    document.getElementById('basic-icon').className = 'far fa-circle';
+                    document.getElementById('premium-icon').className = 'far fa-circle';
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'There was an error submitting your registration. Please try again.',
+                    icon: 'error',
+                    confirmButtonText: 'OK'
+                });
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

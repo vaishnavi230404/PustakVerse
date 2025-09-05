@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pustakverse Membership System - Visual Preview</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <style>
+        .preview-section {
+            border: 2px dashed #e5e7eb;
+            margin: 20px 0;
+            padding: 20px;
+        }
+        .preview-title {
+            background: #1f2937;
+            color: white;
+            padding: 10px 20px;
+            margin: -20px -20px 20px -20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto py-8 px-4">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">
+            🎨 Pustakverse Membership System - Visual Output
+        </h1>
+
+        <!-- 1. Navigation Preview -->
+        <div class="preview-section bg-white rounded-lg">
+            <div class="preview-title">1. 📱 Updated Navigation (index.html)</div>
+            <header class="flex justify-between items-center py-4 px-6 bg-white shadow-sm rounded">
+                <div class="flex items-center">
+                    <img alt="Pustakverse logo" class="h-10" height="50" src="https://storage.googleapis.com/a1aa/image/yTKEa2YVvv9Ebg6WKhIvqDFZYP6NhWsec2eWyan2CJ0.jpg" width="50"/>
+                    <span class="text-2xl font-bold ml-2">Pustakverse</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a class="text-gray-600 hover:text-blue-600" href="#">About us</a>
+                    <a class="text-gray-600 hover:text-blue-600" href="#">New Arrivals</a>
+                    <a class="text-gray-600 hover:text-blue-600 bg-yellow-50 px-3 py-1 rounded border border-yellow-200" href="#">
+                        <i class="fas fa-crown text-yellow-500"></i> Membership
+                    </a>
+                    <a class="text-gray-600 hover:text-blue-600" href="#">Track Order</a>
+                    <a class="text-gray-600 hover:text-blue-600" href="#">
+                        <i class="fas fa-user-circle text-2xl"></i> Login
+                    </a>
+                </div>
+            </header>
+        </div>
+
+        <!-- 2. Membership Form Preview -->
+        <div class="preview-section bg-white rounded-lg">
+            <div class="preview-title">2. 🏆 Membership Registration Form (membership.html)</div>
+            
+            <!-- Hero Section -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-crown text-yellow-500"></i> 
+                    Join Pustakverse Membership
+                </h1>
+                <p class="text-xl text-gray-600">Unlock exclusive benefits and join our community of book lovers!</p>
+            </div>
+
+            <!-- Benefits Grid -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="text-center p-6 bg-blue-50 rounded-lg">
+                    <i class="fas fa-percentage text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Exclusive Discounts</h3>
+                    <p class="text-gray-600">Get up to 25% extra discount on all books</p>
+                </div>
+                <div class="text-center p-6 bg-green-50 rounded-lg">
+                    <i class="fas fa-shipping-fast text-3xl text-green-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Free Shipping</h3>
+                    <p class="text-gray-600">Free delivery on all orders, no minimum amount</p>
+                </div>
+                <div class="text-center p-6 bg-purple-50 rounded-lg">
+                    <i class="fas fa-star text-3xl text-purple-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Early Access</h3>
+                    <p class="text-gray-600">Get first access to new arrivals and special editions</p>
+                </div>
+            </div>
+
+            <!-- Membership Plans -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="border-2 border-blue-200 rounded-lg p-6 bg-blue-50">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-4">Basic Membership</h3>
+                    <div class="text-3xl font-bold text-blue-600 mb-4">₹499 <span class="text-lg font-normal text-gray-600">/year</span></div>
+                    <ul class="space-y-2 mb-6">
+                        <li><i class="fas fa-check text-green-500"></i> 15% extra discount on all books</li>
+                        <li><i class="fas fa-check text-green-500"></i> Free shipping on orders above ₹299</li>
+                        <li><i class="fas fa-check text-green-500"></i> Monthly newsletter with book recommendations</li>
+                        <li><i class="fas fa-check text-green-500"></i> Priority customer support</li>
+                    </ul>
+                </div>
+                <div class="border-2 border-purple-400 rounded-lg p-6 bg-purple-50 relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-purple-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        MOST POPULAR
+                    </div>
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4">Premium Membership</h3>
+                    <div class="text-3xl font-bold text-purple-600 mb-4">₹999 <span class="text-lg font-normal text-gray-600">/year</span></div>
+                    <ul class="space-y-2 mb-6">
+                        <li><i class="fas fa-check text-green-500"></i> 25% extra discount on all books</li>
+                        <li><i class="fas fa-check text-green-500"></i> Free shipping on all orders</li>
+                        <li><i class="fas fa-check text-green-500"></i> Exclusive access to limited editions</li>
+                        <li><i class="fas fa-check text-green-500"></i> Monthly book club access</li>
+                        <li><i class="fas fa-check text-green-500"></i> Birthday special offers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sample Form Fields -->
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h3 class="text-lg font-semibold mb-4"><i class="fas fa-user-plus text-blue-600"></i> Registration Form Preview</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <input type="text" placeholder="First Name" class="p-3 border rounded focus:ring-blue-500 focus:border-blue-500">
+                    <input type="text" placeholder="Last Name" class="p-3 border rounded focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <input type="email" placeholder="Email Address" class="p-3 border rounded focus:ring-blue-500 focus:border-blue-500">
+                    <input type="tel" placeholder="Phone Number" class="p-3 border rounded focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg">
+                    <i class="fas fa-paper-plane mr-2"></i>Register for Membership
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Login Page Preview -->
+        <div class="preview-section bg-white rounded-lg">
+            <div class="preview-title">3. 🔐 Enhanced Login Page (Loginpage.html)</div>
+            
+            <div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+                <div class="flex items-center justify-center mb-6">
+                    <img alt="Pustakverse logo" class="h-8 mr-2" src="https://storage.googleapis.com/a1aa/image/yTKEa2YVvv9Ebg6WKhIvqDFZYP6NhWsec2eWyan2CJ0.jpg"/>
+                    <span class="text-xl font-bold">Pustakverse</span>
+                </div>
+                
+                <!-- Login Type Tabs -->
+                <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                    <button class="flex-1 py-2 px-4 rounded-md bg-blue-500 text-white font-semibold">
+                        <i class="fas fa-user mr-2"></i>Member Login
+                    </button>
+                    <button class="flex-1 py-2 px-4 rounded-md text-gray-600 font-semibold">
+                        <i class="fas fa-shield-alt mr-2"></i>Admin Login
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <input type="text" placeholder="Email/Username" class="w-full p-3 border rounded focus:ring-blue-500 focus:border-blue-500">
+                    <input type="password" placeholder="Password" class="w-full p-3 border rounded focus:ring-blue-500 focus:border-blue-500">
+                    <button class="w-full bg-blue-500 text-white p-3 rounded font-semibold hover:bg-blue-600">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login as Member
+                    </button>
+                </div>
+                
+                <div class="mt-6 text-center space-y-2">
+                    <a href="#" class="block text-blue-500 hover:underline text-sm">Forgot Password?</a>
+                    <p class="text-gray-600 text-sm">
+                        Don't have a membership? 
+                        <a href="#" class="text-blue-500 hover:underline font-semibold">
+                            <i class="fas fa-crown text-yellow-500"></i> Join Now
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Admin Panel Preview -->
+        <div class="preview-section bg-white rounded-lg">
+            <div class="preview-title">4. 📊 Admin Panel Dashboard (admin-panel.html)</div>
+            
+            <!-- Admin Header -->
+            <header class="bg-white shadow-md mb-6">
+                <div class="flex justify-between items-center py-4 px-6">
+                    <div class="flex items-center">
+                        <img alt="Pustakverse logo" class="h-8 mr-2" src="https://storage.googleapis.com/a1aa/image/yTKEa2YVvv9Ebg6WKhIvqDFZYP6NhWsec2eWyan2CJ0.jpg"/>
+                        <span class="text-xl font-bold">Pustakverse Admin</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-600">Welcome, Admin</span>
+                        <button class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigation Tabs -->
+            <div class="bg-white border-b mb-6">
+                <div class="flex space-x-8 px-6">
+                    <button class="py-4 px-2 border-b-2 border-blue-500 text-blue-600 font-semibold">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </button>
+                    <button class="py-4 px-2 text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>Pending Payments
+                    </button>
+                    <button class="py-4 px-2 text-gray-500">
+                        <i class="fas fa-check-circle mr-2"></i>Active Members
+                    </button>
+                    <button class="py-4 px-2 text-gray-500">
+                        <i class="fas fa-list mr-2"></i>Bulk Actions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-blue-500 text-white rounded-full p-3">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Total Members</p>
+                            <p class="text-2xl font-bold">156</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-yellow-500 text-white rounded-full p-3">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Pending Payments</p>
+                            <p class="text-2xl font-bold">23</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-green-500 text-white rounded-full p-3">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Active Members</p>
+                            <p class="text-2xl font-bold">133</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-purple-500 text-white rounded-full p-3">
+                            <i class="fas fa-rupee-sign text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Total Revenue</p>
+                            <p class="text-2xl font-bold">₹99,567</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Registrations Table -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b">
+                    <h2 class="text-xl font-bold">Recent Registrations</h2>
+                </div>
+                <div class="p-6">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-2">Date</th>
+                                <th class="text-left py-2">Member ID</th>
+                                <th class="text-left py-2">Name</th>
+                                <th class="text-left py-2">Plan</th>
+                                <th class="text-left py-2">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-2">15/01/2024</td>
+                                <td class="py-2">MB1703123456789</td>
+                                <td class="py-2">John Doe</td>
+                                <td class="py-2"><span class="px-2 py-1 text-xs rounded bg-purple-100 text-purple-800">premium</span></td>
+                                <td class="py-2"><span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-800">Pending Payment</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2">14/01/2024</td>
+                                <td class="py-2">MB1703123456790</td>
+                                <td class="py-2">Jane Smith</td>
+                                <td class="py-2"><span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-800">basic</span></td>
+                                <td class="py-2"><span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Email Templates Preview -->
+        <div class="preview-section bg-white rounded-lg">
+            <div class="preview-title">5. 📧 Email Templates (Automated)</div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Confirmation Email -->
+                <div class="border rounded-lg p-4">
+                    <h4 class="font-semibold mb-3 text-blue-600">📬 Confirmation Email</h4>
+                    <div class="bg-blue-600 text-white p-4 rounded-t">
+                        <h3 class="text-lg font-bold">Welcome to Pustakverse!</h3>
+                    </div>
+                    <div class="bg-gray-50 p-4 text-sm">
+                        <h4 class="font-semibold mb-2">Registration Successful</h4>
+                        <p class="mb-2">Dear John Doe,</p>
+                        <p class="mb-3">Thank you for registering for Pustakverse Premium Membership!</p>
+                        
+                        <div class="bg-blue-50 p-3 rounded mb-3">
+                            <strong>Your Registration Details:</strong><br>
+                            • Membership ID: MB1703123456789<br>
+                            • Plan: Premium Membership<br>
+                            • Amount: ₹999
+                        </div>
+                        
+                        <div class="bg-yellow-50 p-3 rounded">
+                            <strong>Payment Details:</strong><br>
+                            🏦 Bank: State Bank of India<br>
+                            🔢 Account: 1234567890<br>
+                            🏷️ IFSC: SBIN0001234<br>
+                            💰 Amount: ₹999
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credentials Email -->
+                <div class="border rounded-lg p-4">
+                    <h4 class="font-semibold mb-3 text-green-600">🎉 Credentials Email</h4>
+                    <div class="bg-green-600 text-white p-4 rounded-t">
+                        <h3 class="text-lg font-bold">Your Membership is Active!</h3>
+                    </div>
+                    <div class="bg-gray-50 p-4 text-sm">
+                        <p class="mb-3">Congratulations! Your payment has been confirmed.</p>
+                        
+                        <div class="bg-blue-50 p-3 rounded mb-3">
+                            <strong>Your Login Credentials:</strong><br>
+                            👤 Username: johndoe123<br>
+                            🔐 Password: AbC123!@#$%^<br>
+                            🆔 Membership ID: MB1703123456789
+                        </div>
+                        
+                        <div class="bg-green-50 p-3 rounded">
+                            <strong>Your Premium Benefits:</strong><br>
+                            ✓ 25% extra discount on all books<br>
+                            ✓ Free shipping on all orders<br>
+                            ✓ Exclusive access to limited editions<br>
+                            ✓ Monthly book club access
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded">Login to Your Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Success Popup Preview -->
+        <div class="preview-section bg-white rounded-lg">
+            <div class="preview-title">6. ✅ Success Popup (After Registration)</div>
+            
+            <div class="max-w-lg mx-auto bg-white border-2 border-green-200 rounded-lg p-6 shadow-lg">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check-circle text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-800">Registration Successful!</h3>
+                </div>
+                
+                <div class="text-left text-sm">
+                    <p class="mb-4"><strong>Thank you for registering!</strong></p>
+                    <p class="mb-2"><strong>Membership ID:</strong> MB1703123456789</p>
+                    <p class="mb-4"><strong>Next Steps:</strong></p>
+                    <ol class="list-decimal list-inside space-y-2 mb-4">
+                        <li>Complete the payment using the details below</li>
+                        <li>Send payment proof to <strong>payment@pustakverse.com</strong></li>
+                        <li>Your account will be activated within 24-48 hours</li>
+                        <li>You'll receive login credentials via email</li>
+                    </ol>
+                    <div class="bg-gray-100 rounded p-3">
+                        <h4 class="font-bold mb-2">Payment Details:</h4>
+                        <p><strong>Bank:</strong> State Bank of India</p>
+                        <p><strong>Account:</strong> 1234567890</p>
+                        <p><strong>IFSC:</strong> SBIN0001234</p>
+                        <p><strong>Amount:</strong> ₹999</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Got it!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Mobile Responsive Preview -->
+        <div class="preview-section bg-white rounded-lg">
+            <div class="preview-title">7. 📱 Mobile Responsive Design</div>
+            
+            <div class="flex justify-center space-x-8">
+                <!-- Mobile View Simulation -->
+                <div class="w-64 bg-gray-800 rounded-xl p-2">
+                    <div class="bg-white rounded-lg p-3 text-xs">
+                        <div class="flex justify-between items-center mb-3 pb-2 border-b">
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-blue-500 rounded mr-2"></div>
+                                <span class="font-bold">Pustakverse</span>
+                            </div>
+                            <i class="fas fa-bars text-gray-600"></i>
+                        </div>
+                        
+                        <div class="text-center mb-3">
+                            <h2 class="text-sm font-bold">🏆 Join Membership</h2>
+                            <p class="text-xs text-gray-600">Exclusive benefits await!</p>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="bg-blue-50 p-2 rounded text-center">
+                                <i class="fas fa-percentage text-blue-600"></i>
+                                <div class="text-xs">Discounts</div>
+                            </div>
+                            <div class="bg-green-50 p-2 rounded text-center">
+                                <i class="fas fa-shipping-fast text-green-600"></i>
+                                <div class="text-xs">Free Shipping</div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <input placeholder="First Name" class="w-full p-1 border rounded text-xs">
+                            <input placeholder="Email" class="w-full p-1 border rounded text-xs">
+                            <button class="w-full bg-blue-600 text-white p-2 rounded text-xs">
+                                Register
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-600 mb-2">📱 Mobile View</p>
+                    <p class="text-sm text-gray-500">Responsive design<br>works on all devices</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center py-8 border-t">
+            <p class="text-gray-600 mb-2">🎨 <strong>Complete Visual Output Ready!</strong></p>
+            <p class="text-sm text-gray-500">Professional, modern, and fully functional membership system</p>
+            <div class="mt-4 flex justify-center space-x-4 text-sm">
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded">✅ Responsive Design</span>
+                <span class="bg-green-100 text-green-800 px-3 py-1 rounded">✅ Professional UI</span>
+                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded">✅ Complete Workflow</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
