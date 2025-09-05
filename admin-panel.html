@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Pustakverse Membership</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <div class="flex items-center">
+                <img alt="Pustakverse logo" class="h-10" src="https://storage.googleapis.com/a1aa/image/yTKEa2YVvv9Ebg6WKhIvqDFZYP6NhWsec2eWyan2CJ0.jpg" width="50"/>
+                <span class="text-2xl font-bold ml-2">Pustakverse Admin</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-600">Welcome, Admin</span>
+                <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b">
+        <div class="container mx-auto px-6">
+            <div class="flex space-x-8">
+                <button onclick="showTab('dashboard')" id="dashboard-tab" class="py-4 px-2 border-b-2 border-blue-500 text-blue-600 font-semibold">
+                    <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                </button>
+                <button onclick="showTab('pending')" id="pending-tab" class="py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-clock mr-2"></i>Pending Payments
+                </button>
+                <button onclick="showTab('approved')" id="approved-tab" class="py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-check-circle mr-2"></i>Active Members
+                </button>
+                <button onclick="showTab('bulk')" id="bulk-tab" class="py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-list mr-2"></i>Bulk Actions
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto py-8 px-6">
+        <!-- Dashboard Tab -->
+        <div id="dashboard-content" class="tab-content">
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-blue-500 text-white rounded-full p-3">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Total Members</p>
+                            <p class="text-2xl font-bold" id="total-members">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-yellow-500 text-white rounded-full p-3">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Pending Payments</p>
+                            <p class="text-2xl font-bold" id="pending-payments">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-green-500 text-white rounded-full p-3">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Active Members</p>
+                            <p class="text-2xl font-bold" id="active-members">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="bg-purple-500 text-white rounded-full p-3">
+                            <i class="fas fa-rupee-sign text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 text-sm">Total Revenue</p>
+                            <p class="text-2xl font-bold" id="total-revenue">₹0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Registrations -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b">
+                    <h2 class="text-xl font-bold">Recent Registrations</h2>
+                </div>
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2">Date</th>
+                                    <th class="text-left py-2">Member ID</th>
+                                    <th class="text-left py-2">Name</th>
+                                    <th class="text-left py-2">Plan</th>
+                                    <th class="text-left py-2">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-registrations">
+                                <!-- Dynamic content will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Payments Tab -->
+        <div id="pending-content" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Pending Payment Approvals</h2>
+                    <button onclick="refreshPendingPayments()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                        <i class="fas fa-sync-alt mr-2"></i>Refresh
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2">
+                                        <input type="checkbox" id="select-all-pending" onchange="toggleSelectAll('pending')">
+                                    </th>
+                                    <th class="text-left py-2">Registration Date</th>
+                                    <th class="text-left py-2">Member ID</th>
+                                    <th class="text-left py-2">Name</th>
+                                    <th class="text-left py-2">Email</th>
+                                    <th class="text-left py-2">Phone</th>
+                                    <th class="text-left py-2">Plan</th>
+                                    <th class="text-left py-2">Amount</th>
+                                    <th class="text-left py-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-payments-table">
+                                <!-- Dynamic content will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <button onclick="bulkApprovePending()" class="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600">
+                            <i class="fas fa-check mr-2"></i>Approve Selected
+                        </button>
+                        <p class="text-gray-600 text-sm">Select members and click "Approve Selected" to process payments in bulk</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Members Tab -->
+        <div id="approved-content" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Active Members</h2>
+                    <div class="flex space-x-2">
+                        <input type="text" id="search-members" placeholder="Search members..." 
+                               class="px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button onclick="searchMembers()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2">Member ID</th>
+                                    <th class="text-left py-2">Name</th>
+                                    <th class="text-left py-2">Email</th>
+                                    <th class="text-left py-2">Plan</th>
+                                    <th class="text-left py-2">Join Date</th>
+                                    <th class="text-left py-2">Username</th>
+                                    <th class="text-left py-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="active-members-table">
+                                <!-- Dynamic content will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulk Actions Tab -->
+        <div id="bulk-content" class="tab-content hidden">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Bulk Payment Approval -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b">
+                        <h3 class="text-lg font-bold">Bulk Payment Approval</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Enter membership IDs (one per line) to approve payments in bulk:</p>
+                        <textarea id="bulk-member-ids" rows="8" placeholder="MB1234567890&#10;MB1234567891&#10;MB1234567892" 
+                                  class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        <button onclick="processBulkApproval()" class="mt-4 bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600">
+                            <i class="fas fa-check mr-2"></i>Process Bulk Approval
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Email Notifications -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b">
+                        <h3 class="text-lg font-bold">Send Notifications</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <button onclick="sendReminderEmails()" class="w-full bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
+                                <i class="fas fa-bell mr-2"></i>Send Payment Reminders
+                            </button>
+                            <button onclick="sendWelcomeEmails()" class="w-full bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                <i class="fas fa-envelope mr-2"></i>Resend Welcome Emails
+                            </button>
+                            <button onclick="sendNewsletterPreview()" class="w-full bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">
+                                <i class="fas fa-newspaper mr-2"></i>Send Newsletter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data - Replace with actual API calls to Google Sheets
+        let membersData = [
+            {
+                membershipId: 'MB1703123456789',
+                firstName: 'John',
+                lastName: 'Doe',
+                email: 'john.doe@example.com',
+                phone: '9876543210',
+                membershipPlan: 'premium',
+                status: 'Pending Payment',
+                timestamp: '2024-01-15T10:30:00Z'
+            },
+            {
+                membershipId: 'MB1703123456790',
+                firstName: 'Jane',
+                lastName: 'Smith',
+                email: 'jane.smith@example.com',
+                phone: '9876543211',
+                membershipPlan: 'basic',
+                status: 'Active',
+                timestamp: '2024-01-14T14:20:00Z'
+            }
+        ];
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active state from all tabs
+            document.querySelectorAll('[id$="-tab"]').forEach(tab => {
+                tab.classList.remove('border-blue-500', 'text-blue-600');
+                tab.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Add active state to selected tab
+            const activeTab = document.getElementById(tabName + '-tab');
+            activeTab.classList.add('border-blue-500', 'text-blue-600');
+            activeTab.classList.remove('border-transparent', 'text-gray-500');
+            
+            // Load tab-specific data
+            loadTabData(tabName);
+        }
+
+        // Load data for specific tab
+        function loadTabData(tabName) {
+            switch(tabName) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'pending':
+                    loadPendingPayments();
+                    break;
+                case 'approved':
+                    loadActiveMembers();
+                    break;
+            }
+        }
+
+        // Load dashboard data
+        function loadDashboard() {
+            const totalMembers = membersData.length;
+            const pendingPayments = membersData.filter(m => m.status === 'Pending Payment').length;
+            const activeMembers = membersData.filter(m => m.status === 'Active').length;
+            const totalRevenue = activeMembers * 749; // Average of basic and premium
+
+            document.getElementById('total-members').textContent = totalMembers;
+            document.getElementById('pending-payments').textContent = pendingPayments;
+            document.getElementById('active-members').textContent = activeMembers;
+            document.getElementById('total-revenue').textContent = '₹' + totalRevenue;
+
+            // Load recent registrations
+            const recentTable = document.getElementById('recent-registrations');
+            recentTable.innerHTML = '';
+            
+            membersData.slice(0, 5).forEach(member => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="py-2">${new Date(member.timestamp).toLocaleDateString()}</td>
+                    <td class="py-2">${member.membershipId}</td>
+                    <td class="py-2">${member.firstName} ${member.lastName}</td>
+                    <td class="py-2">
+                        <span class="px-2 py-1 text-xs rounded ${member.membershipPlan === 'premium' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}">
+                            ${member.membershipPlan}
+                        </span>
+                    </td>
+                    <td class="py-2">
+                        <span class="px-2 py-1 text-xs rounded ${member.status === 'Active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                            ${member.status}
+                        </span>
+                    </td>
+                `;
+                recentTable.appendChild(row);
+            });
+        }
+
+        // Load pending payments
+        function loadPendingPayments() {
+            const pendingTable = document.getElementById('pending-payments-table');
+            pendingTable.innerHTML = '';
+            
+            const pendingMembers = membersData.filter(m => m.status === 'Pending Payment');
+            
+            pendingMembers.forEach(member => {
+                const amount = member.membershipPlan === 'premium' ? '999' : '499';
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-2">
+                        <input type="checkbox" class="pending-checkbox" value="${member.membershipId}">
+                    </td>
+                    <td class="py-2">${new Date(member.timestamp).toLocaleDateString()}</td>
+                    <td class="py-2">${member.membershipId}</td>
+                    <td class="py-2">${member.firstName} ${member.lastName}</td>
+                    <td class="py-2">${member.email}</td>
+                    <td class="py-2">${member.phone}</td>
+                    <td class="py-2">
+                        <span class="px-2 py-1 text-xs rounded ${member.membershipPlan === 'premium' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}">
+                            ${member.membershipPlan}
+                        </span>
+                    </td>
+                    <td class="py-2 font-semibold">₹${amount}</td>
+                    <td class="py-2">
+                        <button onclick="approveSinglePayment('${member.membershipId}')" 
+                                class="bg-green-500 text-white px-3 py-1 rounded text-xs hover:bg-green-600 mr-2">
+                            Approve
+                        </button>
+                        <button onclick="viewMemberDetails('${member.membershipId}')" 
+                                class="bg-blue-500 text-white px-3 py-1 rounded text-xs hover:bg-blue-600">
+                            View
+                        </button>
+                    </td>
+                `;
+                pendingTable.appendChild(row);
+            });
+        }
+
+        // Load active members
+        function loadActiveMembers() {
+            const activeTable = document.getElementById('active-members-table');
+            activeTable.innerHTML = '';
+            
+            const activeMembers = membersData.filter(m => m.status === 'Active');
+            
+            activeMembers.forEach(member => {
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-2">${member.membershipId}</td>
+                    <td class="py-2">${member.firstName} ${member.lastName}</td>
+                    <td class="py-2">${member.email}</td>
+                    <td class="py-2">
+                        <span class="px-2 py-1 text-xs rounded ${member.membershipPlan === 'premium' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}">
+                            ${member.membershipPlan}
+                        </span>
+                    </td>
+                    <td class="py-2">${new Date(member.timestamp).toLocaleDateString()}</td>
+                    <td class="py-2">${member.username || 'N/A'}</td>
+                    <td class="py-2">
+                        <button onclick="viewMemberDetails('${member.membershipId}')" 
+                                class="bg-blue-500 text-white px-3 py-1 rounded text-xs hover:bg-blue-600 mr-2">
+                            View
+                        </button>
+                        <button onclick="resetPassword('${member.membershipId}')" 
+                                class="bg-yellow-500 text-white px-3 py-1 rounded text-xs hover:bg-yellow-600">
+                            Reset Password
+                        </button>
+                    </td>
+                `;
+                activeTable.appendChild(row);
+            });
+        }
+
+        // Approve single payment
+        function approveSinglePayment(membershipId) {
+            Swal.fire({
+                title: 'Approve Payment?',
+                text: 'This will activate the membership and send login credentials to the member.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#10b981',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Yes, approve it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Here you would call the Google Apps Script function
+                    // approvePaymentAndSendCredentials(membershipId)
+                    
+                    // For demo purposes, we'll simulate the approval
+                    const memberIndex = membersData.findIndex(m => m.membershipId === membershipId);
+                    if (memberIndex !== -1) {
+                        membersData[memberIndex].status = 'Active';
+                        membersData[memberIndex].username = generateUsername(membersData[memberIndex].firstName, membersData[memberIndex].lastName);
+                    }
+                    
+                    Swal.fire(
+                        'Approved!',
+                        'Payment has been approved and credentials sent to the member.',
+                        'success'
+                    );
+                    
+                    // Refresh the current tab
+                    loadTabData('pending');
+                }
+            });
+        }
+
+        // Bulk approve pending payments
+        function bulkApprovePending() {
+            const selectedCheckboxes = document.querySelectorAll('.pending-checkbox:checked');
+            const selectedIds = Array.from(selectedCheckboxes).map(cb => cb.value);
+            
+            if (selectedIds.length === 0) {
+                Swal.fire('No Selection', 'Please select at least one member to approve.', 'warning');
+                return;
+            }
+            
+            Swal.fire({
+                title: 'Bulk Approve Payments?',
+                text: `This will approve ${selectedIds.length} payment(s) and send credentials to selected members.`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#10b981',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Yes, approve all!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Here you would call the Google Apps Script function
+                    // bulkApprovePayments(selectedIds)
+                    
+                    // For demo purposes, simulate bulk approval
+                    selectedIds.forEach(id => {
+                        const memberIndex = membersData.findIndex(m => m.membershipId === id);
+                        if (memberIndex !== -1) {
+                            membersData[memberIndex].status = 'Active';
+                            membersData[memberIndex].username = generateUsername(membersData[memberIndex].firstName, membersData[memberIndex].lastName);
+                        }
+                    });
+                    
+                    Swal.fire(
+                        'Approved!',
+                        `${selectedIds.length} payment(s) approved successfully.`,
+                        'success'
+                    );
+                    
+                    // Refresh the current tab
+                    loadTabData('pending');
+                }
+            });
+        }
+
+        // Process bulk approval from textarea
+        function processBulkApproval() {
+            const memberIds = document.getElementById('bulk-member-ids').value
+                .split('\n')
+                .map(id => id.trim())
+                .filter(id => id.length > 0);
+            
+            if (memberIds.length === 0) {
+                Swal.fire('No IDs', 'Please enter at least one membership ID.', 'warning');
+                return;
+            }
+            
+            Swal.fire({
+                title: 'Process Bulk Approval?',
+                text: `This will process ${memberIds.length} membership ID(s).`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#10b981',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Process'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Here you would call the Google Apps Script function
+                    // bulkApprovePayments(memberIds)
+                    
+                    Swal.fire('Processing', 'Bulk approval is being processed...', 'info');
+                    document.getElementById('bulk-member-ids').value = '';
+                }
+            });
+        }
+
+        // Toggle select all checkboxes
+        function toggleSelectAll(type) {
+            const selectAll = document.getElementById(`select-all-${type}`);
+            const checkboxes = document.querySelectorAll(`.${type}-checkbox`);
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+        }
+
+        // View member details
+        function viewMemberDetails(membershipId) {
+            const member = membersData.find(m => m.membershipId === membershipId);
+            if (member) {
+                const amount = member.membershipPlan === 'premium' ? '999' : '499';
+                Swal.fire({
+                    title: 'Member Details',
+                    html: `
+                        <div class="text-left">
+                            <p><strong>Membership ID:</strong> ${member.membershipId}</p>
+                            <p><strong>Name:</strong> ${member.firstName} ${member.lastName}</p>
+                            <p><strong>Email:</strong> ${member.email}</p>
+                            <p><strong>Phone:</strong> ${member.phone}</p>
+                            <p><strong>Plan:</strong> ${member.membershipPlan} (₹${amount})</p>
+                            <p><strong>Status:</strong> ${member.status}</p>
+                            <p><strong>Registration:</strong> ${new Date(member.timestamp).toLocaleString()}</p>
+                            ${member.username ? `<p><strong>Username:</strong> ${member.username}</p>` : ''}
+                        </div>
+                    `,
+                    width: '500px'
+                });
+            }
+        }
+
+        // Generate username (demo function)
+        function generateUsername(firstName, lastName) {
+            const base = (firstName.toLowerCase() + lastName.toLowerCase()).replace(/[^a-z]/g, '');
+            const suffix = Math.floor(Math.random() * 1000);
+            return base + suffix;
+        }
+
+        // Refresh functions
+        function refreshPendingPayments() {
+            loadPendingPayments();
+            Swal.fire({
+                title: 'Refreshed',
+                text: 'Pending payments list has been refreshed.',
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+
+        // Search members
+        function searchMembers() {
+            const searchTerm = document.getElementById('search-members').value.toLowerCase();
+            // Implement search functionality
+            Swal.fire('Search', `Searching for: ${searchTerm}`, 'info');
+        }
+
+        // Email functions
+        function sendReminderEmails() {
+            Swal.fire('Sending', 'Payment reminder emails are being sent...', 'info');
+        }
+
+        function sendWelcomeEmails() {
+            Swal.fire('Sending', 'Welcome emails are being sent...', 'info');
+        }
+
+        function sendNewsletterPreview() {
+            Swal.fire('Newsletter', 'Newsletter preview functionality', 'info');
+        }
+
+        function resetPassword(membershipId) {
+            Swal.fire({
+                title: 'Reset Password?',
+                text: 'A new password will be generated and sent to the member.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#f59e0b',
+                confirmButtonText: 'Reset Password'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire('Reset', 'New password sent to member.', 'success');
+                }
+            });
+        }
+
+        function logout() {
+            Swal.fire({
+                title: 'Logout?',
+                text: 'Are you sure you want to logout?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: 'Logout'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = 'Loginpage.html';
+                }
+            });
+        }
+
+        // Initialize dashboard on load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>
