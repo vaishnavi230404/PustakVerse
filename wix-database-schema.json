@@ -1,0 +1,350 @@
+{
+  "collections": [
+    {
+      "name": "DoctorApplications",
+      "displayName": "Doctor Applications",
+      "permissions": {
+        "insert": "Admin",
+        "update": "Admin",
+        "remove": "Admin",
+        "read": "Admin"
+      },
+      "fields": [
+        {
+          "key": "applicationId",
+          "displayName": "Application ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "firstName",
+          "displayName": "First Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "lastName",
+          "displayName": "Last Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "email",
+          "displayName": "Email Address",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "phone",
+          "displayName": "Phone Number",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "dateOfBirth",
+          "displayName": "Date of Birth",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "licenseNumber",
+          "displayName": "Medical License Number",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "specialization",
+          "displayName": "Medical Specialization",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "experience",
+          "displayName": "Years of Experience",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "workplace",
+          "displayName": "Hospital/Clinic Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "degree",
+          "displayName": "Medical Degree",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "displayName": "Application Status",
+          "type": "text",
+          "required": true,
+          "options": ["pending", "approved", "rejected"]
+        },
+        {
+          "key": "paymentStatus",
+          "displayName": "Payment Status",
+          "type": "text",
+          "required": true,
+          "options": ["unpaid", "paid", "refunded"]
+        },
+        {
+          "key": "membershipId",
+          "displayName": "Membership ID",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "submittedAt",
+          "displayName": "Submission Date",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "approvedAt",
+          "displayName": "Approval Date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "paidAt",
+          "displayName": "Payment Date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "approvedBy",
+          "displayName": "Approved By",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "processedBy",
+          "displayName": "Processed By",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "paymentReference",
+          "displayName": "Payment Reference",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "documents",
+          "displayName": "Uploaded Documents",
+          "type": "mediaGallery",
+          "required": false
+        },
+        {
+          "key": "notes",
+          "displayName": "Admin Notes",
+          "type": "richText",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "MembershipSettings",
+      "displayName": "Membership Settings",
+      "permissions": {
+        "insert": "Admin",
+        "update": "Admin",
+        "remove": "Admin",
+        "read": "Admin"
+      },
+      "fields": [
+        {
+          "key": "settingKey",
+          "displayName": "Setting Key",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "settingValue",
+          "displayName": "Setting Value",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "displayName": "Description",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "updatedAt",
+          "displayName": "Last Updated",
+          "type": "datetime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "EmailTemplates",
+      "displayName": "Email Templates",
+      "permissions": {
+        "insert": "Admin",
+        "update": "Admin",
+        "remove": "Admin",
+        "read": "Admin"
+      },
+      "fields": [
+        {
+          "key": "templateKey",
+          "displayName": "Template Key",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "subject",
+          "displayName": "Email Subject",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "htmlBody",
+          "displayName": "HTML Body",
+          "type": "richText",
+          "required": true
+        },
+        {
+          "key": "textBody",
+          "displayName": "Text Body",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "variables",
+          "displayName": "Template Variables",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "isActive",
+          "displayName": "Is Active",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "AuditLog",
+      "displayName": "Audit Log",
+      "permissions": {
+        "insert": "Admin",
+        "update": "Admin",
+        "remove": "Admin",
+        "read": "Admin"
+      },
+      "fields": [
+        {
+          "key": "action",
+          "displayName": "Action Performed",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "entityType",
+          "displayName": "Entity Type",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "entityId",
+          "displayName": "Entity ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "performedBy",
+          "displayName": "Performed By",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "timestamp",
+          "displayName": "Timestamp",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "details",
+          "displayName": "Action Details",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "ipAddress",
+          "displayName": "IP Address",
+          "type": "text",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "sampleData": {
+    "MembershipSettings": [
+      {
+        "settingKey": "membership_fee",
+        "settingValue": "299.99",
+        "description": "Annual membership fee in USD",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      },
+      {
+        "settingKey": "auto_approval_enabled",
+        "settingValue": "false",
+        "description": "Enable automatic approval for applications",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      },
+      {
+        "settingKey": "payment_methods",
+        "settingValue": "credit_card,paypal,bank_transfer",
+        "description": "Accepted payment methods",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      },
+      {
+        "settingKey": "admin_email",
+        "settingValue": "admin@pustakverse.com",
+        "description": "Admin email for notifications",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      }
+    ],
+    "EmailTemplates": [
+      {
+        "templateKey": "application-confirmation",
+        "subject": "Application Received - PustakVerse Medical",
+        "htmlBody": "<h2>Dear {{firstName}} {{lastName}},</h2><p>Thank you for submitting your membership application to PustakVerse Medical.</p><p><strong>Application Details:</strong><br>Application ID: {{applicationId}}<br>Submitted: {{submittedDate}}</p><p>Your application is now under review by our admin team. You will receive an email notification once the review is complete.</p><p>Best regards,<br>PustakVerse Medical Team</p>",
+        "textBody": "Dear {{firstName}} {{lastName}}, Thank you for submitting your membership application. Application ID: {{applicationId}}. Your application is under review.",
+        "variables": "firstName,lastName,applicationId,submittedDate",
+        "isActive": true
+      },
+      {
+        "templateKey": "application-approved",
+        "subject": "Application Approved - PustakVerse Medical",
+        "htmlBody": "<h2>Congratulations {{firstName}} {{lastName}}!</h2><p>Your membership application has been approved.</p><p><strong>Application Details:</strong><br>Application ID: {{applicationId}}<br>Approved: {{approvalDate}}</p><p>Please proceed with payment to activate your membership. You will receive payment instructions shortly.</p><p>Best regards,<br>PustakVerse Medical Team</p>",
+        "textBody": "Congratulations! Your membership application {{applicationId}} has been approved. Please proceed with payment to activate your membership.",
+        "variables": "firstName,lastName,applicationId,approvalDate",
+        "isActive": true
+      },
+      {
+        "templateKey": "membership-credentials",
+        "subject": "Welcome to PustakVerse Medical - Membership Activated",
+        "htmlBody": "<h2>Welcome {{firstName}} {{lastName}}!</h2><p>Your membership has been successfully activated.</p><p><strong>Your Membership Details:</strong><br>Membership ID: {{membershipId}}<br>Username: {{username}}<br>Temporary Password: {{temporaryPassword}}</p><p>Please log in to your member portal at <a href='{{loginUrl}}'>{{loginUrl}}</a> and change your password.</p><p>Welcome to the PustakVerse Medical community!</p><p>Best regards,<br>PustakVerse Medical Team</p>",
+        "textBody": "Welcome! Your membership is activated. Membership ID: {{membershipId}}, Username: {{username}}, Temporary Password: {{temporaryPassword}}. Please login and change your password.",
+        "variables": "firstName,lastName,membershipId,username,temporaryPassword,loginUrl",
+        "isActive": true
+      },
+      {
+        "templateKey": "new-application-admin",
+        "subject": "New Doctor Application - {{applicantName}}",
+        "htmlBody": "<h2>New Membership Application</h2><p>A new doctor membership application has been submitted.</p><p><strong>Applicant Details:</strong><br>Name: {{applicantName}}<br>Application ID: {{applicationId}}<br>Specialization: {{specialization}}<br>Submitted: {{submittedDate}}</p><p>Please review the application in the <a href='{{dashboardUrl}}'>Admin Dashboard</a>.</p>",
+        "textBody": "New application from {{applicantName}} ({{applicationId}}) - {{specialization}}. Submitted: {{submittedDate}}. Please review in admin dashboard.",
+        "variables": "applicantName,applicationId,specialization,submittedDate,dashboardUrl",
+        "isActive": true
+      }
+    ]
+  }
+}
